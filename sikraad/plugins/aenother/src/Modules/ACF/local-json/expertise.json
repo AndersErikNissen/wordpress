@@ -192,7 +192,7 @@
                         "blue": "Lyseblå",
                         "orange": "Orange"
                     },
-                    "default_value": "light_blue",
+                    "default_value": "blue",
                     "return_format": "value",
                     "allow_null": 0,
                     "other_choice": 0,
@@ -224,5 +224,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1790277580
+    "modified": 1796058038
 }

@@ -82,6 +82,7 @@
 
       this.progress.scroll = 1 - ((RECT.bottom - START_PROGRESS_FROM) / RECT.height * 1);
       this.progress.current = UTILITY.clamp(UTILITY.lerp(this.progress.cache, this.progress.scroll, EASE));
+      this.progress.stage = 0;
       
       if (this.progress.cache === this.progress.current) {
         this.state.looping = false;
@@ -114,18 +115,17 @@
     }
   }
   
-  class Menu {
+  class Modal {
     isOpen = false;
-    openClassName = "the-menu-is-open";
+    openClassName = "modal-is-open";
     openAnimationClass = "opening-animation";
     closeAnimationClass = "closing-animation";
-    animationTiming = 500;
+    animationTiming = 800;
     animationTimeout;
     
-    constructor({menu, btns, aside}) {
-      this.menu = menu;
+    constructor({modal, btns}) {
+      this.modal = modal;
       this.btns = btns;
-      this.aside = aside;
 
       this.bindEvents();
     }
@@ -169,8 +169,6 @@
         btn.addEventListener("click", () => this.toggle());
       });
 
-      this.aside.addEventListener("click", () => this.toggle());
-
       document.body.addEventListener("keyup", (e) => {
         if (e.key === "Escape") {
           if (this.isOpen) {
@@ -178,62 +176,6 @@
           }
         }
       });
-    }
-  }
-
-  class SubMenuHandler {
-    activeSubMenu = null;
-
-    constructor({subMenus, btns, menu}) {
-      this.subMenus = this.mapSubMenus(subMenus);
-      this.btns = btns;
-      this.menu = menu;
-
-      this.bindEvents();
-    }
-
-    mapSubMenus(subMenus) {
-      return Array.from(subMenus).map((subMenu) => {
-        let mappedSubMenu = {
-          element: subMenu,
-          parentId: false, 
-        };
-
-        let parsedParentId = parseInt(subMenu.dataset.subMenuParentId);
-
-        if (parsedParentId) {
-          mappedSubMenu.parentId = parsedParentId;
-        }
-
-        return mappedSubMenu;
-      });
-    }
-
-    open(btn) {    
-      const ID = parseInt(btn.dataset.subMenuId);
-      const SUB_MENU = this.subMenus.find((subMenu) => subMenu.parentId === ID);
-
-      if (!SUB_MENU) return;
-
-      this.activeSubMenu = SUB_MENU;
-      this.activeSubMenu.element.classList.add('display-sub-menu');
-      this.menu.classList.add('the-sub-menu-is-open');
-    }
-
-    close() {
-      if (!this.activeSubMenu) return;
-      
-      this.activeSubMenu.element.classList.remove('display-sub-menu');
-      this.menu.classList.remove('the-sub-menu-is-open');
-
-      this.activeSubMenu = null;
-    }
-
-    bindEvents() {
-      this.btns.forEach((btn) => btn.addEventListener("click", () => {
-        this[btn.dataset.subMenuAction.toLowerCase()](btn);
-      }));
-
     }
   }
 
@@ -256,16 +198,27 @@
     observe: document.querySelector(".expertises .observer-zone"),
   });
 
-  // --- Menu -----------------------------------------------------------------
-  new Menu({
-    menu: document.querySelector(".the-menu"),
-    btns: document.querySelectorAll('[data-btn="menu"]'),
-    aside: document.querySelector(".the-menu__aside"),
+  new ScrollProgressSection({
+    section: document.querySelector(".quote"),
+    observe: document.querySelector(".quote .observer-zone"),
   });
 
-  new SubMenuHandler({
-    subMenus: document.querySelectorAll('.the-menu__sub-menu'),
-    btns: document.querySelectorAll('[data-btn="sub-menu"]'),
-    menu: document.body.querySelector(".the-menu"),
+  // --- Modals ---------------------------------------------------------------
+  const MODALS = document.querySelectorAll(".modal");
+
+  MODALS.forEach((modal) => {
+    new Modal({
+      modal: modal,
+      btns: document.querySelectorAll('[data-modal-btn="' + modal.id + '"]'),
+    });
   });
 }());
+
+/**
+ * Update btn HTML in PHP
+ * Clean up CSS
+ * Update CSS animations
+ * Render modals in PHP
+ * Setup and render content for each expertise
+ * 
+ */

@@ -1,5 +1,8 @@
 <?php 
   $get_menu_items = wp_get_nav_menu_items( 'menu' );
+  $contact = get_field( 'contact', 'option' );
+
+  $email = $contact['email'] ?? null;
   
   if ( $get_menu_items ) {
     $menu_items  = [];
@@ -62,21 +65,12 @@
           </div>
 
           <div class="the-header__btns">
-            <?php 
-            render_btn( [
-                'title' => 'Kom i kontakt',
-                'url' => get_permalink( get_page_by_path( 'kontakt' ) ?: get_page_by_path( 'kontakt-mig' ) ),
-              ],
-              [ 'class' => 'btn hidden-mobile'  ]
-            );
-
-            if ( $get_menu_items ) {
-              render_btn(
-                attributes: [
-                  'class' => 'circle-btn',
-                  'data-btn' => 'menu',
+            <?php if ( $email ) {
+              render_btn( [
+                  'title' => 'Kom i kontakt',
+                  'url' => 'mailto:' . esc_attr( $email ),
                 ],
-                icon: 'burger',
+                [ 'class' => 'btn'  ]
               );
             } ?>
           </div>

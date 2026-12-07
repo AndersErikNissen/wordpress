@@ -26,8 +26,6 @@ if ( ! $name || ! $acronym ) return; ?>
         <?php echo get_icon( 'arrow-up-right' ); ?>
       </div>
     </div>
-
-    <a class="cover" href="<?php the_permalink(); ?>"></a>
   </div>
 
   <a href="cover"></a>

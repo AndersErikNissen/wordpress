@@ -207,13 +207,13 @@ function render_btn( array $data = [], array $attributes = [], $icon = '' ):void
     'url' => null,
     'target' => null
   ], $data );
-  
+
   $tag = $data['url'] ? 'a' : 'button';
   
   if ( $data['url'] ) {
-    array_merge( $attributes, [ 'href' => esc_url( $data['url'] ), 'target' => $data['target'] ?? '_self'  ] );
+    $attributes = array_merge( $attributes, [ 'href' => esc_url( $data['url'] ), 'target' => $data['target'] ?? '_self'  ] );
   }
-  
+
   $attributes = array_merge( [ 'class' => 'btn' ], $attributes );
   $attr_string = '';
   foreach ( $attributes as $key => $value ) {
